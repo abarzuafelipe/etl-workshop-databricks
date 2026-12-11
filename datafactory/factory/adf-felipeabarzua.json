@@ -1,0 +1,15 @@
+{
+	"name": "adf-felipeabarzua",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true
+		}
+	},
+	"location": "chilecentral",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "92f4b9e9-86d6-40ed-bc60-f0260ec198d1",
+		"tenantId": "9d9e8e55-1123-42ba-80bf-2ff0b647add2"
+	}
+}

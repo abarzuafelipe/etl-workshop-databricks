@@ -1,0 +1,57 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "adf-felipeabarzua"
+		},
+		"ls_adls_felipeabarzua_accountKey": {
+			"value": ""
+		},
+		"ls_databricks_accessToken": {
+			"value": ""
+		},
+		"ls_databricks_v2_accessToken": {
+			"value": ""
+		},
+		"ls_deltalake_accessToken": {
+			"value": ""
+		},
+		"ls_deltalake_v2_accessToken": {
+			"value": ""
+		},
+		"ls_azure_sql_password": {
+			"value": ""
+		},
+		"ls_blob_connectionString": {
+			"value": ""
+		},
+		"kv_felipeabarzua_properties_typeProperties_baseUrl": {
+			"value": "https://kv-felipeabarzua.vault.azure.net/"
+		},
+		"ls_adls_felipeabarzua_properties_typeProperties_url": {
+			"value": "https://felipeabarzua.dfs.core.windows.net/"
+		},
+		"ls_databricks_properties_typeProperties_existingClusterId": {
+			"value": "0908-005223-g2m7aeua"
+		},
+		"ls_databricks_v2_properties_typeProperties_existingClusterId": {
+			"value": "0908-005223-g2m7aeua"
+		},
+		"ls_azure_sql_properties_typeProperties_server": {
+			"value": "server-datahackers.database.windows.net"
+		},
+		"ls_azure_sql_properties_typeProperties_database": {
+			"value": "db-datahackers"
+		},
+		"ls_azure_sql_properties_typeProperties_userName": {
+			"value": "admin_felipeabarzua"
+		},
+		"containerUri": {
+			"value": ""
+		},
+		"containerSasToken": {
+			"value": ""
+		}
+	}
+}

@@ -1,0 +1,51 @@
+{
+	"name": "customer_fraud_features_table",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_azure_sql",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "customer_id",
+				"type": "varchar"
+			},
+			{
+				"name": "avg_loan_amount",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "avg_transaction_amount",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "num_frauds",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "num_transactions",
+				"type": "bigint",
+				"precision": 19
+			},
+			{
+				"name": "fraud_ratio",
+				"type": "float",
+				"precision": 15
+			},
+			{
+				"name": "is_fraudulent",
+				"type": "int",
+				"precision": 10
+			}
+		],
+		"typeProperties": {
+			"schema": "gold",
+			"table": "customer_fraud_features"
+		}
+	}
+}

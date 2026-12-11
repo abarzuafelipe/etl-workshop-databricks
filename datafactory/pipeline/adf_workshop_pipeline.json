@@ -1,0 +1,161 @@
+{
+	"name": "adf_workshop_pipeline",
+	"properties": {
+		"activities": [
+			{
+				"name": "etl_job_workshop",
+				"type": "DatabricksJob",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"jobId": "1061274340455355"
+				},
+				"linkedServiceName": {
+					"referenceName": "ls_databricks_v2",
+					"type": "LinkedServiceReference"
+				}
+			},
+			{
+				"name": "load_sql",
+				"type": "Copy",
+				"dependsOn": [
+					{
+						"activity": "etl_job_workshop",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureDatabricksDeltaLakeSource",
+						"exportSettings": {
+							"type": "AzureDatabricksDeltaLakeExportCommand"
+						}
+					},
+					"sink": {
+						"type": "AzureSqlSink",
+						"writeBehavior": "insert",
+						"sqlWriterUseTableLock": false,
+						"disableMetricsCollection": false
+					},
+					"enableStaging": true,
+					"stagingSettings": {
+						"linkedServiceName": {
+							"referenceName": "ls_blob",
+							"type": "LinkedServiceReference"
+						},
+						"path": "gold/stagging"
+					},
+					"translator": {
+						"type": "TabularTranslator",
+						"mappings": [
+							{
+								"source": {
+									"name": "customer_id",
+									"type": "String"
+								},
+								"sink": {
+									"name": "customer_id",
+									"type": "String"
+								}
+							},
+							{
+								"source": {
+									"name": "avg_loan_amount",
+									"type": "Double"
+								},
+								"sink": {
+									"name": "avg_loan_amount",
+									"type": "Double"
+								}
+							},
+							{
+								"source": {
+									"name": "avg_transaction_amount",
+									"type": "Double"
+								},
+								"sink": {
+									"name": "avg_transaction_amount",
+									"type": "Double"
+								}
+							},
+							{
+								"source": {
+									"name": "num_frauds",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "num_frauds",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "num_transactions",
+									"type": "Int64"
+								},
+								"sink": {
+									"name": "num_transactions",
+									"type": "Int64"
+								}
+							},
+							{
+								"source": {
+									"name": "fraud_ratio",
+									"type": "Double"
+								},
+								"sink": {
+									"name": "fraud_ratio",
+									"type": "Double"
+								}
+							},
+							{
+								"source": {
+									"name": "is_fraudulent",
+									"type": "Int32"
+								},
+								"sink": {
+									"name": "is_fraudulent",
+									"type": "Int32"
+								}
+							}
+						]
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "deltalake",
+						"type": "DatasetReference"
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "customer_fraud_features_table",
+						"type": "DatasetReference"
+					}
+				]
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-09-09T18:40:13Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

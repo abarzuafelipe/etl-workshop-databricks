@@ -1,0 +1,45 @@
+{
+	"name": "deltalake",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_deltalake_v2",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureDatabricksDeltaLakeDataset",
+		"typeProperties": {
+			"database": "gold",
+			"table": "ml_input_fraud_detection"
+		},
+		"schema": [
+			{
+				"name": "customer_id",
+				"type": "string"
+			},
+			{
+				"name": "avg_loan_amount",
+				"type": "double"
+			},
+			{
+				"name": "avg_transaction_amount",
+				"type": "double"
+			},
+			{
+				"name": "num_frauds",
+				"type": "long"
+			},
+			{
+				"name": "num_transactions",
+				"type": "long"
+			},
+			{
+				"name": "fraud_ratio",
+				"type": "double"
+			},
+			{
+				"name": "is_fraudulent",
+				"type": "integer"
+			}
+		]
+	}
+}

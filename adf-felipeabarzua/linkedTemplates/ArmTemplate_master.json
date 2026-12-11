@@ -1,0 +1,140 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Nombre de instancia de Data Factory",
+			"defaultValue": "adf-felipeabarzua"
+		},
+		"ls_adls_felipeabarzua_accountKey": {
+			"type": "secureString",
+			"metadata": "Cadena protegida para \"accountKey\"de \"ls_adls_felipeabarzua\""
+		},
+		"ls_databricks_accessToken": {
+			"type": "secureString",
+			"metadata": "Cadena protegida para \"accessToken\"de \"ls_databricks\""
+		},
+		"ls_databricks_v2_accessToken": {
+			"type": "secureString",
+			"metadata": "Cadena protegida para \"accessToken\"de \"ls_databricks_v2\""
+		},
+		"ls_deltalake_accessToken": {
+			"type": "secureString",
+			"metadata": "Cadena protegida para \"accessToken\"de \"ls_deltalake\""
+		},
+		"ls_deltalake_v2_accessToken": {
+			"type": "secureString",
+			"metadata": "Cadena protegida para \"accessToken\"de \"ls_deltalake_v2\""
+		},
+		"ls_azure_sql_password": {
+			"type": "secureString",
+			"metadata": "Cadena protegida para \"password\"de \"ls_azure_sql\""
+		},
+		"ls_blob_connectionString": {
+			"type": "secureString",
+			"metadata": "Cadena protegida para \"connectionString\"de \"ls_blob\""
+		},
+		"kv_felipeabarzua_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://kv-felipeabarzua.vault.azure.net/"
+		},
+		"ls_adls_felipeabarzua_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://felipeabarzua.dfs.core.windows.net/"
+		},
+		"ls_databricks_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "0908-005223-g2m7aeua"
+		},
+		"ls_databricks_v2_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "0908-005223-g2m7aeua"
+		},
+		"ls_azure_sql_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "server-datahackers.database.windows.net"
+		},
+		"ls_azure_sql_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "db-datahackers"
+		},
+		"ls_azure_sql_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "admin_felipeabarzua"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI de la cuenta de almacenamiento que contiene las plantillas de ARM vinculadas."
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Token de SAS para la cuenta de almacenamiento que contiene las plantillas de ARM vinculadas"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "adf-felipeabarzua_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"ls_adls_felipeabarzua_accountKey": {
+						"value": "[parameters('ls_adls_felipeabarzua_accountKey')]"
+					},
+					"ls_databricks_accessToken": {
+						"value": "[parameters('ls_databricks_accessToken')]"
+					},
+					"ls_databricks_v2_accessToken": {
+						"value": "[parameters('ls_databricks_v2_accessToken')]"
+					},
+					"ls_deltalake_accessToken": {
+						"value": "[parameters('ls_deltalake_accessToken')]"
+					},
+					"ls_deltalake_v2_accessToken": {
+						"value": "[parameters('ls_deltalake_v2_accessToken')]"
+					},
+					"ls_azure_sql_password": {
+						"value": "[parameters('ls_azure_sql_password')]"
+					},
+					"ls_blob_connectionString": {
+						"value": "[parameters('ls_blob_connectionString')]"
+					},
+					"kv_felipeabarzua_properties_typeProperties_baseUrl": {
+						"value": "[parameters('kv_felipeabarzua_properties_typeProperties_baseUrl')]"
+					},
+					"ls_adls_felipeabarzua_properties_typeProperties_url": {
+						"value": "[parameters('ls_adls_felipeabarzua_properties_typeProperties_url')]"
+					},
+					"ls_databricks_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('ls_databricks_properties_typeProperties_existingClusterId')]"
+					},
+					"ls_databricks_v2_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('ls_databricks_v2_properties_typeProperties_existingClusterId')]"
+					},
+					"ls_azure_sql_properties_typeProperties_server": {
+						"value": "[parameters('ls_azure_sql_properties_typeProperties_server')]"
+					},
+					"ls_azure_sql_properties_typeProperties_database": {
+						"value": "[parameters('ls_azure_sql_properties_typeProperties_database')]"
+					},
+					"ls_azure_sql_properties_typeProperties_userName": {
+						"value": "[parameters('ls_azure_sql_properties_typeProperties_userName')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
