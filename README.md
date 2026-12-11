@@ -12,7 +12,7 @@ transactions.csv	Transacciones por cliente, con transaction_amount y fraud_flag.
 
 Ambos archivos se relacionan por customer_id.
 
-Origen de los datos: [COMPLETAR: enlace o fuente, e indicar si es un dataset público o sintético].
+Origen de los datos: Dataset Sintetico de Kaggle
 
 Arquitectura
 loan_applications.csv, transactions.csv
@@ -54,15 +54,13 @@ cicd-main.yml	Pipeline principal. Se ejecuta en cada cambio a main y lanza dos e
 deploy.yml	Plantilla reutilizable de una etapa de despliegue. Se autentica con la service connection de Azure, ubica el workspace de Databricks en el resource group del ambiente, obtiene un token y despliega los notebooks de la carpeta notebooks/ en /live del workspace, reemplazando el contenido anterior.
 shellScript/DBToken.ps1	Script de PowerShell que obtiene el token de acceso con el que el pipeline llama a Databricks.
 
-Las ejecuciones del pipeline terminan con éxito. [OPCIONAL: agregar una captura de la corrida en docs/]
-
 Alcance: este pipeline despliega notebooks. No ejecuta pruebas automáticas ni despliega Jobs. Ver "Limitaciones conocidas y mejoras".
 
 Estructura del repositorio
 .
 ├── notebooks/
-│   ├── Databricks_Workshop_Integ...ipynb   [COMPLETAR: nombre exacto]
-│   └── [COMPLETAR: otros notebooks que formen parte del proyecto]
+│   ├── Databricks_Workshop_Integrado.ipynb   
+│   
 ├── shellScript/
 │   └── DBToken.ps1
 ├── cicd-main.yml
